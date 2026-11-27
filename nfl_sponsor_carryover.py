@@ -103,3 +103,12 @@ for c, deal_id, p, a in wrong[:5]:
 
 tree_df.plot(x="max_depth", y=["train_accuracy", "test_accuracy"], marker="o", ylabel="accuracy")
 plt.show()
+
+deals_last["carried_over"] = [(b, t) in next_pairs for b, t in zip(deals_last["BRANDS"], deals_last["TEAM"])]
+years_rate = deals_last.groupby("YEARS ACTIVE")["carried_over"].mean().reindex(["New", "1", "2", "3", "4", "5", "6", "7", "7+"])
+print(years_rate)
+print(deals_last.groupby(deals_last["BRANDS"].map(teams_per_brand).clip(upper=4))["carried_over"].mean())
+print(deals_last.groupby("CATEGORIES")["carried_over"].mean().sort_values())
+
+years_rate.plot(kind="bar", xlabel="years active", ylabel="share carried over", rot=0)
+plt.show()
